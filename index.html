@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loft 401 · The Brickyard Lofts · Sample Listing</title>
+<meta name="description" content="Sample single-listing page: a scroll-through photo tour, details, payment estimate, showing requests and a yard-sign QR code.">
+<meta property="og:title" content="Loft 401 · The Brickyard Lofts">
+<meta property="og:description" content="2 bed · 2 bath · 1,420 sq ft loft in downtown Stockton. Take the photo tour.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/dedff81d-0e27-42d9-9175-0837b6efc4c6.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#16191d;--mute:#5b636c;--line:#e2e5e8;--soft:#f3f4f5;--accent:#a8442e;--accent-d:#8a3523;--brass:#b98f45;--dark:#111417}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,68px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent;white-space:nowrap}
+.btn.solid{background:var(--accent);color:#fff}.btn.solid:hover{background:var(--accent-d)}
+.btn.line{border-color:currentColor;color:inherit;background:transparent}
+.btn.light{background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:14px;padding:10px max(5vw,18px);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.top.solid{background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.brand{font:20px "DM Serif Display",serif;text-decoration:none;color:inherit;margin-right:auto}
+.brand small{font:500 12px Inter;opacity:.75;display:block;letter-spacing:.02em}
+.top a.tel{color:inherit;text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:600px){.top a.tel{display:none}.top .btn{padding:0 16px;min-height:42px}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#222}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.78) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(36px,6vw,72px)}
+.pill{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.price{font:clamp(30px,4vw,44px) "DM Serif Display",serif;margin:0 0 6px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px;margin-bottom:24px}
+.facts b{font-weight:700}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+/* tour */
+.tour{position:relative;background:var(--dark);color:#fff}
+.tour-head{padding:clamp(48px,7vw,90px) 0 10px}
+.tour-head p{color:#c4cbd2}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.stage{position:absolute;inset:0}
+.stage figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}
+.stage figure.on{opacity:1}
+.stage img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s ease-out;will-change:transform}
+.stage figure.on img{transform:scale(1.1)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%);pointer-events:none}
+.rooms{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);z-index:3;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rooms button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:rgba(255,255,255,.7);min-height:30px}
+.rooms button::after{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #fff;flex:none}
+.rooms button.on{color:#fff;font-weight:600}.rooms button.on::after{background:var(--brass);border-color:var(--brass)}
+.steps{position:relative;z-index:2;margin-top:-100svh}
+.step{height:100svh;display:flex;align-items:center}
+.card{background:rgba(17,20,23,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px 24px;max-width:400px;margin-left:max(5vw,18px)}
+.card .n{color:var(--brass);font-weight:600;font-size:13px}
+.card h3{margin:.2em 0 .3em}.card p{margin:0;color:#d5dbe0}
+.tour-end{height:30svh}
+@media(max-width:760px){.rooms{top:auto;bottom:16px;right:0;left:0;transform:none;display:flex;justify-content:center;gap:2px}.rooms button{font-size:0;gap:0;padding:8px}.step{align-items:flex-end;padding-bottom:70px}.card{margin:0 14px;max-width:none}.stage::after{background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 55%)}}
+/* details */
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.spec div{padding:14px 0;border-bottom:1px solid var(--line)}
+.spec div:nth-child(odd){padding-right:14px}
+.spec dt{font-size:13px;color:var(--mute)}.spec dd{margin:0;font-weight:600;font-size:17px}
+.feat{columns:2;gap:24px;padding-left:18px;margin:0}
+.feat li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:520px){.feat{columns:1}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.gal button{all:unset;cursor:pointer;border-radius:10px;overflow:hidden;aspect-ratio:3/2;background:var(--soft)}
+.gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gal button:hover img{transform:scale(1.04)}
+@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,12,14,.94);display:grid;grid-template-rows:auto 1fr auto;color:#fff}
+.lb[hidden]{display:none}
+.lb header,.lb footer{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.lb .x,.lb .nav{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;font-size:22px}
+.lb .x:hover,.lb .nav:hover{background:rgba(255,255,255,.12)}
+.lb .pic{display:grid;place-items:center;padding:0 8px;min-height:0}
+.lb .pic img{max-height:100%;max-width:100%;object-fit:contain;border-radius:6px}
+/* calc */
+.calc{background:var(--soft);border-radius:18px;padding:clamp(22px,4vw,36px)}
+.calc .out{font:clamp(36px,5vw,52px) "DM Serif Display",serif;margin:4px 0 2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:18px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:11px 12px;min-height:46px;border:1px solid #cfd4d9;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.break{display:grid;gap:6px;margin-top:18px;font-size:15px}
+.break div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.break span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+/* showing */
+.show{background:var(--dark);color:#fff}
+.show label{color:#e7ebee}
+.show .grid{align-items:start}
+.opens{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.opens li{display:flex;gap:16px;align-items:center;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px}
+.opens time{font:24px "DM Serif Display",serif;white-space:nowrap;color:var(--brass)}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+@media(max-width:560px){.form .row,.fields{grid-template-columns:1fr}}
+.form .ok{margin-top:14px;color:#9fe0b5;font-weight:600;min-height:1.5em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:500;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;margin:0}
+.chips input{width:auto;min-height:0;accent-color:var(--brass)}
+/* agent + sign */
+.agent{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:34px "DM Serif Display",serif;flex:none}
+.sign{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px}
+#qr{width:150px;height:150px;background:#fff;display:grid;place-items:center}
+#qr img,#qr svg{width:150px;height:150px}
+@media(max-width:520px){.sign{grid-template-columns:1fr;justify-items:start}}
+footer.site{background:var(--dark);color:#aeb6bd;font-size:14px;padding:36px 0}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer.site a{color:#fff}
+.eho{display:inline-flex;align-items:center;gap:8px}
+/* printable yard-sign flyer */
+#flyer{display:none}
+@media print{
+  body>*:not(#flyer){display:none!important}
+  #flyer{display:block;font-family:Inter,sans-serif;color:#000}
+  #flyer img.ph{width:100%;height:9cm;object-fit:cover;border-radius:6px}
+  #flyer h1{font-size:34pt;margin:12pt 0 4pt}
+  #flyer .fp{font:28pt "DM Serif Display",serif;color:var(--accent)}
+  #flyer .fl{display:flex;justify-content:space-between;align-items:center;gap:20pt;margin-top:14pt}
+  #flyer .fq{width:5.5cm;height:5.5cm}
+  #flyer .fq img,#flyer .fq svg{width:100%;height:100%}
+  @page{margin:1.2cm}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.stage figure.on img{transform:scale(1.02)}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#home"><span id="agentBrand">Jordan Avila</span><small id="brokerage">Sample Realty Group</small></a>
+  <a class="tel" id="agentTel" href="#">(209) 555-0188</a>
+  <a class="btn solid" href="#showing">Book a showing</a>
+</header>
+
+<main id="home">
+<section class="hero">
+  <img id="heroImg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <span class="pill" id="status">For sale</span>
+    <h1 id="addr"></h1>
+    <p class="price" id="price"></p>
+    <div class="facts" id="facts"></div>
+    <div class="ctas"><a class="btn solid" href="#tour">Take the photo tour</a><a class="btn line" href="#showing">Book a showing</a></div>
+  </div>
+</section>
+
+<section class="tour" id="tour" aria-label="Photo tour">
+  <div class="wrap tour-head"><h2>Walk through it from anywhere</h2><p>Scroll to move room to room.</p></div>
+  <div class="stick"><div class="stage" id="stage" aria-hidden="true"></div>
+  <ol class="rooms" id="rooms" aria-label="Rooms"></ol></div>
+  <div class="steps" id="steps"></div>
+  <div class="tour-end"></div>
+</section>
+
+<section class="band" id="details">
+  <div class="wrap grid">
+    <div>
+      <h2 id="headline"></h2>
+      <div id="desc"></div>
+      <h3 style="margin-top:28px">Features</h3>
+      <ul class="feat" id="features"></ul>
+    </div>
+    <div>
+      <dl class="spec" id="spec"></dl>
+      <p style="margin-top:20px"><a class="btn line" id="mapLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <h2 style="margin-top:clamp(48px,6vw,80px)">All photos</h2>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="payment">
+  <div class="wrap grid">
+    <div>
+      <h2>What would the payment be?</h2>
+      <p>Change the numbers to fit your situation. This is a rough estimate, not a loan offer. A lender can give you an exact quote.</p>
+    </div>
+    <div class="calc">
+      <div class="note">Estimated monthly payment</div>
+      <div class="out" id="pay">$0</div>
+      <div class="fields">
+        <div><label for="cPrice">Price</label><input id="cPrice" type="number" inputmode="numeric" min="0" step="1000"></div>
+        <div><label for="cDown">Down payment (%)</label><input id="cDown" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></div>
+        <div><label for="cRate">Interest rate (%)</label><input id="cRate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="6.5"></div>
+        <div><label for="cTerm">Loan length</label><select id="cTerm"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+      </div>
+      <div class="break" id="break"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band show" id="showing">
+  <div class="wrap grid">
+    <div>
+      <h2>See it in person</h2>
+      <p style="color:#c4cbd2">Pick a time that works and we'll confirm by text.</p>
+      <h3 style="margin-top:26px">Open houses</h3>
+      <ul class="opens" id="opens"></ul>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div><label for="fName">Your name *</label><input id="fName" autocomplete="name" required></div>
+        <div><label for="fPhone">Phone *</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email"></div>
+        <div><label for="fWhen">Preferred day</label><input id="fWhen" type="date"></div>
+      </div>
+      <div style="margin-top:12px"><label>Best time</label>
+        <div class="chips"><label><input type="radio" name="t" value="Morning" checked> Morning</label><label><input type="radio" name="t" value="Afternoon"> Afternoon</label><label><input type="radio" name="t" value="Evening"> Evening</label></div>
+      </div>
+      <div style="margin-top:12px"><label>Already pre-approved?</label>
+        <div class="chips"><label><input type="radio" name="pa" value="Yes"> Yes</label><label><input type="radio" name="pa" value="No"> Not yet</label><label><input type="radio" name="pa" value="Cash"> Paying cash</label></div>
+      </div>
+      <div style="margin-top:12px"><label for="fMsg">Questions</label><textarea id="fMsg"></textarea></div>
+      <button class="btn light" style="margin-top:16px">Request showing</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid">
+    <div>
+      <h2>Your agent</h2>
+      <div class="agent"><div class="avatar" id="avatar">J</div><div><strong id="agentName" style="font-size:19px"></strong><div class="note" id="agentMeta"></div><div><a id="agentTel2" href="#"></a> · <a id="agentMail" href="#"></a></div></div></div>
+      <p id="agentBio"></p>
+    </div>
+    <div>
+      <h2>Yard sign QR code</h2>
+      <div class="sign">
+        <div id="qr" aria-label="QR code for this listing"></div>
+        <div>
+          <p style="margin-bottom:12px">Drive-by buyers scan this on the sign and land right on this page.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn solid" id="printBtn" type="button">Print flyer with QR</button><button class="btn line" id="copyBtn" type="button">Copy link</button></div>
+          <div class="note" id="copyOk" role="status" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span class="eho">⌂ Equal Housing Opportunity · <span id="ftBroker"></span></span>
+  <span>Sample listing for demonstration: details and photos are illustrations, not a real property. · Site by <a href="https://avyo.net">Avyo</a></span>
+</div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <header><span id="lbCap"></span><button class="x" id="lbX" aria-label="Close">✕</button></header>
+  <div class="pic"><img id="lbImg" alt=""></div>
+  <footer><button class="nav" id="lbP" aria-label="Previous photo">‹</button><span id="lbN"></span><button class="nav" id="lbN2" aria-label="Next photo">›</button></footer>
+</div>
+
+<div id="flyer" aria-hidden="true"><img class="ph" id="fImg" alt=""><h1 id="fAddr"></h1><div class="fp" id="fPrice"></div><div id="fFacts"></div><div class="fl"><div><strong>Scan for the photo tour</strong><br><span id="fAgent"></span></div><div class="fq" id="fQr"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+/* ============ EDIT THIS FOR EACH LISTING ============ */
+const IMG='https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/';
+const L={
+  status:'For sale',
+  street:'Loft 401, The Brickyard Lofts',
+  city:'Channel St, Stockton, CA 95202',
+  price:489000,
+  beds:2, baths:2, sqft:1420, year:1924, yearNote:'renovated 2025',
+  hoa:385, taxRate:1.1, insurance:95, parking:'1 deeded space', lot:'Condo',
+  headline:'Top-floor loft with the fireplace and the view',
+  desc:['Corner home on the top floor of a restored brick warehouse. Thirteen-foot ceilings, original timber beams and a wall of steel-frame windows that catch the evening light.',
+        'The kitchen opens to the living room and dining area, the primary suite has its own bath, and the second bedroom works as a guest room or office. The shared rooftop terrace is one floor up.'],
+  features:['Gas fireplace','13 ft timber-beam ceilings','Steel-frame windows','Quartz kitchen with island','Primary suite with walk-in shower','In-unit laundry','Central heat and air','Rooftop terrace access','Elevator building','Walk to the waterfront'],
+  photos:[
+    {src:'dedff81d-0e27-42d9-9175-0837b6efc4c6.jpg', room:'Outside', text:'A restored 1920s brick warehouse on a tree-lined street downtown.'},
+    {src:'a35e901f-55bf-46ff-aae2-565ab8a4a2f2.jpg', room:'Living room', text:'Fireplace, timber beams and windows on two sides.'},
+    {src:'cd181d48-4e96-429c-8588-d1bc0050272e.jpg', room:'Kitchen', text:'Quartz island with seating for three, open to the living area.'},
+    {src:'e622a006-748d-4222-bc8a-1e23ed6e2406.jpg', room:'Dining', text:'Room for a full table next to the big windows.'},
+    {src:'888bd556-9991-4135-afc3-1bf68b826c27.jpg', room:'Primary bedroom', text:'Quiet corner suite with its own bathroom.'},
+    {src:'2a43d719-b339-4b7c-828f-88b68f9a6b84.jpg', room:'Primary bath', text:'Walk-in shower, double vanity and natural light.'},
+    {src:'03f8a887-8550-4064-9b07-427c2146afa4.jpg', room:'Office', text:'The second bedroom, set up here as a home office.'},
+    {src:'628f176c-bb82-48aa-9cb5-ed7b825cddef.jpg', room:'Rooftop', text:'Shared terrace with lounge seating and sunset views.'}
+  ],
+  opens:[['Sat, Dec 6','1:00 – 4:00 pm'],['Sun, Dec 7','11:00 am – 2:00 pm']],
+  agent:{name:'Jordan Avila', brokerage:'Sample Realty Group', license:'DRE #00000000 (sample)', phone:'(209) 555-0188', email:'jordan@samplerealty.example',
+    bio:'Downtown Stockton specialist. I answer my phone, I know the buildings, and I will tell you straight what a place is worth.'}
+};
+/* ==================================================== */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const url=p=>IMG+p;
+const telHref=t=>'tel:'+t.replace(/\D/g,'');
+
+// header + hero
+$('agentBrand').textContent=L.agent.name;$('brokerage').textContent=L.agent.brokerage;
+$('agentTel').textContent=L.agent.phone;$('agentTel').href=telHref(L.agent.phone);
+$('heroImg').src=url(L.photos[0].src);
+$('status').textContent=L.status;
+$('addr').innerHTML=esc(L.street)+'<br><span style="font-size:.5em;font-family:Inter,sans-serif;font-weight:500">'+esc(L.city)+'</span>';
+$('price').textContent=money(L.price);
+$('facts').innerHTML=`<span><b>${L.beds}</b> beds</span><span><b>${L.baths}</b> baths</span><span><b>${L.sqft.toLocaleString()}</b> sq ft</span><span>Built <b>${L.year}</b></span>`;
+
+// tour
+$('stage').innerHTML=L.photos.map((p,i)=>`<figure data-i="${i}"><img src="${url(p.src)}" alt="" loading="${i<2?'eager':'lazy'}" decoding="async"></figure>`).join('');
+$('steps').innerHTML=L.photos.map((p,i)=>`<div class="step" data-i="${i}"><div class="card"><div class="n">${i+1} of ${L.photos.length}</div><h3>${esc(p.room)}</h3><p>${esc(p.text)}</p></div></div>`).join('');
+$('rooms').innerHTML=L.photos.map((p,i)=>`<li><button type="button" data-i="${i}" aria-label="Go to ${esc(p.room)}">${esc(p.room)}</button></li>`).join('');
+const figs=[...$('stage').children], dots=[...$('rooms').querySelectorAll('button')], steps=[...$('steps').children];
+let cur=-1;
+const show=i=>{if(i===cur)return;cur=i;figs.forEach((f,k)=>f.classList.toggle('on',k===i));dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-current',k===i?'step':'false')});
+  const n=figs[i+1]?.querySelector('img');if(n&&n.loading==='lazy')n.loading='eager';};
+show(0);
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)show(+e.target.dataset.i)},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>io.observe(s));
+dots.forEach(d=>d.addEventListener('click',()=>steps[+d.dataset.i].scrollIntoView({behavior:'smooth',block:'center'})));
+
+// details
+$('headline').textContent=L.headline;
+$('desc').innerHTML=L.desc.map(t=>`<p>${esc(t)}</p>`).join('');
+$('features').innerHTML=L.features.map(f=>`<li>${esc(f)}</li>`).join('');
+const spec=[['Price',money(L.price)],['Bedrooms',L.beds],['Bathrooms',L.baths],['Living area',L.sqft.toLocaleString()+' sq ft'],['Price per sq ft',money(L.price/L.sqft)],['Built',L.year+(L.yearNote?', '+L.yearNote:'')],['HOA',money(L.hoa)+'/mo'],['Parking',L.parking],['Type',L.lot],['Photos',L.photos.length]];
+$('spec').innerHTML=spec.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+$('mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.city);
+
+// gallery + lightbox
+$('gal').innerHTML=L.photos.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Open photo: ${esc(p.room)}"><img src="${url(p.src)}" alt="${esc(p.room)}" loading="lazy" decoding="async"></button>`).join('');
+let li=0;const lb=$('lb');
+const lbShow=i=>{li=(i+L.photos.length)%L.photos.length;const p=L.photos[li];$('lbImg').src=url(p.src);$('lbImg').alt=p.room;$('lbCap').textContent=p.room;$('lbN').textContent=`${li+1} / ${L.photos.length}`;};
+const lbOpen=i=>{lbShow(i);lb.hidden=false;document.body.style.overflow='hidden';$('lbX').focus();};
+const lbClose=()=>{lb.hidden=true;document.body.style.overflow='';};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lbOpen(+b.dataset.i)});
+$('lbX').onclick=lbClose;$('lbP').onclick=()=>lbShow(li-1);$('lbN2').onclick=()=>lbShow(li+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('pic'))lbClose()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(li-1);if(e.key==='ArrowRight')lbShow(li+1);});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)lbShow(li+(dx<0?1:-1));tx=null;});
+
+// payment
+$('cPrice').value=L.price;
+const calc=()=>{const P=+$('cPrice').value||0,d=Math.min(Math.max(+$('cDown').value||0,0),100),r=(+$('cRate').value||0)/1200,n=+$('cTerm').value*12;
+  const loan=P*(1-d/100);const pi=r?loan*r/(1-Math.pow(1+r,-n)):loan/n;const tax=P*L.taxRate/100/12;const tot=pi+tax+L.insurance+L.hoa;
+  $('pay').textContent=money(tot)+'/mo';
+  $('break').innerHTML=[['Principal & interest',pi],['Property tax (est. '+L.taxRate+'%)',tax],['Home insurance (est.)',L.insurance],['HOA',L.hoa],['Down payment',P*d/100],['Loan amount',loan]].map(([a,b])=>`<div><span>${esc(a)}</span><span>${money(b)}</span></div>`).join('');};
+['cPrice','cDown','cRate','cTerm'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+// showings
+$('opens').innerHTML=L.opens.map(([d,t])=>`<li><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('');
+const today=new Date();$('fWhen').min=today.toISOString().slice(0,10);
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('fName').value.trim(),p=$('fPhone').value.trim(),ok=$('ok');
+  if(!n||p.replace(/\D/g,'').length<10){ok.style.color='#ffb4a3';ok.textContent='Please add your name and a 10-digit phone number.';return;}
+  ok.style.color='';ok.textContent=`Thanks, ${n.split(' ')[0]}! ${L.agent.name.split(' ')[0]} will text you to confirm a time.`;e.target.reset();});
+
+// agent
+$('agentName').textContent=L.agent.name;$('avatar').textContent=L.agent.name.charAt(0);
+$('agentMeta').textContent=L.agent.brokerage+' · '+L.agent.license;
+$('agentTel2').textContent=L.agent.phone;$('agentTel2').href=telHref(L.agent.phone);
+$('agentMail').textContent=L.agent.email;$('agentMail').href='mailto:'+L.agent.email;
+$('agentBio').textContent=L.agent.bio;$('ftBroker').textContent=L.agent.brokerage+' · '+L.agent.license;
+
+// QR + flyer
+const pageUrl=location.href.split('#')[0].split('?')[0];
+const qrSvg=()=>{if(typeof qrcode!=='function')return '';const q=qrcode(0,'M');q.addData(pageUrl);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true});};
+const svg=qrSvg();
+$('qr').innerHTML=svg||'<span class="note" style="padding:10px;text-align:center">QR code could not load. Use Copy link.</span>';
+$('fQr').innerHTML=svg;$('fImg').src=url(L.photos[0].src);$('fAddr').textContent=L.street+', '+L.city;$('fPrice').textContent=money(L.price);
+$('fFacts').textContent=`${L.beds} beds · ${L.baths} baths · ${L.sqft.toLocaleString()} sq ft`;$('fAgent').textContent=`${L.agent.name} · ${L.agent.phone}`;
+$('printBtn').addEventListener('click',()=>window.print());
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pageUrl);$('copyOk').textContent='Link copied.';}catch{$('copyOk').textContent=pageUrl;}});
+
+// header turns solid after the hero
+const top=$('top');const onS=()=>top.classList.toggle('solid',scrollY>innerHeight*0.6&&!(scrollY>=$('tour').offsetTop&&scrollY<$('tour').offsetTop+$('tour').offsetHeight-innerHeight));
+addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>
