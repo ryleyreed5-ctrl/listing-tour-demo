@@ -388,7 +388,7 @@ $('printBtn').addEventListener('click',()=>window.print());
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pageUrl);$('copyOk').textContent='Link copied.';}catch{$('copyOk').textContent=pageUrl;}});
 
 // header turns solid after the hero
-const top=$('top');const onS=()=>top.classList.toggle('solid',scrollY>innerHeight*0.6&&!(scrollY>=$('tour').offsetTop&&scrollY<$('tour').offsetTop+$('tour').offsetHeight-innerHeight));
+const top=$('top');const onS=()=>top.classList.toggle('solid',scrollY>innerHeight*0.6);
 addEventListener('scroll',onS,{passive:true});onS();
 }
 </script>
