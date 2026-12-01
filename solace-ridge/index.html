@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solace Ridge</title>
+<meta name="description" content="A modern hillside home above the Pacific: fly in, walk room to room, open the details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-bleed photo hero with pins on the house, a full-screen tour viewer, then quiet editorial sections on dusk ink. Single dark look by design. */
+:root{
+  --bg:#0c0f12; --bg2:#12161a; --ink:#f3eee6; --muted:#b5ada1; --dim:#837c72;
+  --sand:#d9b989; --sea:#8fc3c4; --line:rgba(243,238,230,.14); --glass:rgba(14,17,20,.58);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;background:var(--ink);color:#12100d;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:transform .3s,background .3s}
+.pill:hover{background:#fff;transform:translateY(-1px)}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid rgba(243,238,230,.4)}
+.pill.ghost:hover{background:rgba(243,238,230,.08)}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,4vw) 20px;transition:background .4s,padding .4s}
+nav.solid{background:rgba(12,15,18,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:calc(13px + env(safe-area-inset-top,0px));padding-bottom:13px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.42em;font-weight:500}
+.brand i{width:24px;height:12px;border:1px solid var(--sand);border-bottom:0;border-radius:24px 24px 0 0}
+.links{display:flex;gap:34px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+nav .pill{padding:11px 20px;font-size:11px}
+@media(max-width:900px){.links{display:none}}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#1b1712}
+.stage{position:absolute;inset:0;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-.6%,-.3%)}}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.6s ease}
+#heroNight{opacity:0}
+.hero.night #heroNight{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,10,12,.5) 0%,rgba(8,10,12,0) 24%,rgba(8,10,12,0) 55%,rgba(8,10,12,.8) 100%),linear-gradient(90deg,rgba(8,10,12,.6) 0%,rgba(8,10,12,0) 48%)}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center}
+.pin i{width:12px;height:12px;border-radius:50%;background:#fff7ea;box-shadow:0 0 0 6px rgba(255,247,234,.2),0 0 20px rgba(255,214,150,.9)}
+.pin:before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(255,247,234,.7);animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
+.pin span{position:absolute;left:46px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s}
+.pin:hover span,.pin:focus-visible span{background:rgba(243,238,230,.92);color:#12100d}
+@media(max-width:800px){.pin span{display:none}}
+.heroCopy{position:absolute;left:max(16px,5vw);right:max(16px,5vw);bottom:clamp(96px,14vh,150px);max-width:600px;pointer-events:none}
+.heroCopy h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,8vw,118px);line-height:.9;letter-spacing:-.01em;margin:18px 0 20px;text-wrap:balance}
+.heroCopy h1 em{font-style:italic;color:var(--sand)}
+.heroCopy p{color:#d8d0c3;font-size:15px;line-height:1.7;max-width:440px}
+.heroCopy .row{display:flex;gap:12px;margin-top:30px;pointer-events:auto;flex-wrap:wrap}
+.hbar{position:absolute;right:max(16px,4vw);bottom:30px;display:flex;align-items:center;gap:14px}
+.toggle{display:flex;padding:4px;border-radius:999px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.toggle button{padding:9px 16px;border-radius:999px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.toggle button.on{background:var(--ink);color:#12100d;font-weight:600}
+@media(max-width:800px){.hbar{left:max(16px,5vw);right:auto;bottom:24px}.heroCopy{bottom:92px}}
+
+/* TOUR VIEWER */
+.viewer{position:fixed;inset:0;z-index:80;background:#000;opacity:0;pointer-events:none;transition:opacity .7s}
+.viewer.on{opacity:1;pointer-events:auto}
+.viewer .ph{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;z-index:1}
+.viewer .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.viewer.moving .ph{transition:none}
+.viewer .ph.on{opacity:1;animation:pan 24s ease-out forwards}
+@keyframes pan{from{transform:scale(1)}to{transform:scale(1.06) translateX(-1%)}}
+.viewer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;z-index:3;pointer-events:none}
+.viewer video.on{opacity:1}
+.vshade{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.72)),linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%)}
+.spot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;opacity:0;transition:opacity .6s .9s}
+.ph.on .spot{opacity:1}
+.spot i{width:14px;height:14px;border-radius:50%;background:#fff7ea;box-shadow:0 0 0 6px rgba(255,247,234,.22),0 0 22px rgba(255,214,150,.9)}
+.spot:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(255,247,234,.7);animation:ring 2.4s ease-out infinite}
+.spot span{position:absolute;left:44px;top:50%;transform:translate(-6px,-50%);white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.spot:hover span,.spot:focus-visible span{opacity:1;transform:translate(0,-50%)}
+.viewer .vspots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.viewer .vspots .spot{pointer-events:auto}
+.vtop{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,4vw) 20px}
+.back{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:11px 18px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line)}
+.step{font-family:var(--serif);font-size:20px;font-variant-numeric:tabular-nums}
+.step b{font-weight:500}
+.step span{color:var(--dim)}
+.vinfo{position:absolute;z-index:6;left:max(16px,5vw);right:max(16px,5vw);bottom:clamp(116px,16vh,150px);max-width:540px;transition:opacity .5s}
+.vinfo h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,6vw,84px);line-height:.95;margin:14px 0}
+.vinfo p{color:#ddd5c8;font-size:15px;line-height:1.7;max-width:440px}
+.vinfo .facts{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+.vinfo .facts div{font-family:var(--serif);font-size:24px}
+.vinfo .facts span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.vinfo.fade{opacity:0}
+.rooms{position:absolute;z-index:6;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
+.rooms::-webkit-scrollbar{display:none}
+.rooms button{padding:11px 18px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:background .3s,color .3s}
+.rooms button.on{background:var(--ink);color:#12100d;font-weight:600}
+.vbook{position:absolute;z-index:6;right:max(16px,4vw);bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.viewer.moving .vinfo,.viewer.moving .rooms,.viewer.moving .vbook,.viewer.moving .vtop,.viewer.moving .detail,.viewer.moving .vspots{opacity:0!important;pointer-events:none}
+.vtop,.rooms,.vbook,.vspots{transition:opacity .5s}
+.detail{position:absolute;z-index:8;right:max(16px,4vw);top:50%;width:min(420px,calc(100% - 32px));transform:translate(30px,-50%);opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;border-radius:18px;overflow:hidden;background:rgba(14,17,20,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(243,238,230,.16);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.detail.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.detail img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1b1712}
+.detail div{padding:20px 22px 24px}
+.detail h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;margin:8px 0}
+.detail p{color:#d9d0c2;font-size:14px;line-height:1.7}
+.detail .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;font-size:18px}
+@media(max-width:800px){.vbook{display:none}.rooms button{padding:10px 13px;font-size:10px}.vinfo{bottom:96px}.vinfo .facts{gap:18px}.vinfo .facts div{font-size:20px}
+  .detail{top:auto;bottom:86px;transform:translateY(30px)}.detail.on{transform:none}.detail img{aspect-ratio:16/9}.spot span{display:none}}
+
+/* SECTIONS */
+section{padding-block:clamp(80px,12vw,150px);padding-left:max(16px,5vw);padding-right:max(16px,5vw)}
+.wrap{max-width:1240px;margin:0 auto}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:end}
+.intro>*{min-width:0}
+.intro h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,62px);line-height:1.05;margin-top:18px;text-wrap:balance}
+.intro h2 em{color:var(--sand)}
+.intro p{color:var(--muted);line-height:1.85;font-size:16px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.stats div{padding:28px 0 0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1}
+.stats span{display:block;margin-top:10px}
+@media(max-width:900px){.intro{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:0 20px}}
+
+.shead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.shead h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1;margin-top:14px}
+.shead p{color:var(--muted);max-width:420px;line-height:1.7}
+
+/* Tour route */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.route button{position:relative;text-align:left;border-radius:6px;overflow:hidden;aspect-ratio:16/11;background:#1b1712}
+.route img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.route button:hover img{transform:scale(1.05)}
+.route button:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7))}
+.route .cap{position:absolute;z-index:1;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.route .cap b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px}
+.route .cap span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e7dfd2}
+@media(max-width:900px){.route{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.route{grid-template-columns:1fr}}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.feat div{padding:32px 30px 36px 0;border-bottom:1px solid var(--line);min-width:0}
+.feat h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:12px 0 10px}
+.feat p{color:var(--muted);font-size:14.5px;line-height:1.7;max-width:320px}
+@media(max-width:800px){.feat{grid-template-columns:1fr}}
+
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.spec>*{min-width:0}
+.rows{border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows b{font-family:var(--serif);font-weight:400;font-size:24px;text-align:right}
+.night{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#0d1420}
+.night img{width:100%;height:100%;object-fit:cover}
+.night figcaption{position:absolute;left:18px;bottom:16px;font-family:var(--serif);font-style:italic;font-size:22px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+@media(max-width:800px){.spec{grid-template-columns:1fr}}
+
+.enquire{position:relative;overflow:hidden}
+.enquire .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.enquire .bgfade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,rgba(12,15,18,.55))}
+.form{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.form>*{min-width:0}
+.form h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,70px);line-height:1;margin:16px 0 20px}
+.form h2 em{color:var(--sand)}
+.form p{color:var(--muted);line-height:1.8;max-width:420px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:30px;border-radius:18px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line)}
+form label{display:flex;flex-direction:column;gap:8px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+form .full{grid-column:1/-1}
+input,select{font:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:13px 14px;outline:none;text-transform:none;letter-spacing:0;min-width:0}
+input:focus,select:focus{border-color:var(--sand)}
+select option{background:#14181c}
+form .pill{justify-content:center}
+.thanks{grid-column:1/-1;display:none;padding:30px 0;text-align:center}
+.thanks h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;margin-bottom:8px}
+form.sent>*:not(.thanks){display:none}form.sent .thanks{display:block}
+@media(max-width:800px){.form{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:22px}}
+
+footer{padding-block:50px 60px;padding-left:max(16px,5vw);padding-right:max(16px,5vw);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:12px;line-height:1.7}
+
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,6,7,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s;padding:20px}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox img{max-height:88vh;border-radius:4px}
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .9s .2s}
+.loader.done{opacity:0;pointer-events:none}
+.loader div{font-family:var(--serif);font-style:italic;font-size:30px}
+.loader i{display:block;width:120px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--sand),transparent);animation:sh 1.4s infinite}
+@keyframes sh{0%,100%{opacity:.2}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.stage,.viewer .ph.on,.pin:before,.spot:before{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader"><div>Solace Ridge<i></i></div></div>
+
+<nav id="nav">
+  <a class="brand" href="#top"><i></i>SOLACE RIDGE</a>
+  <div class="links"><a href="#tour">The tour</a><a href="#features">Features</a><a href="#details">Details</a></div>
+  <a class="pill" href="#enquire">Private viewing</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage">
+    <img id="heroDay" alt="White modern home on a hillside above the Pacific at golden hour, with a long infinity pool">
+    <img id="heroNight" alt="The same home at blue hour with every room lit">
+    <div class="pins" id="pins"></div>
+  </div>
+  <div class="shade"></div>
+  <div class="heroCopy">
+    <div class="label">Pacific Coast · 3.6 acres · Built 2026</div>
+    <h1>Solace<br><em>Ridge</em></h1>
+    <p>A white hillside house with a bedroom that hangs over the slope and a 75 ft pool that runs into the sea. Fly in and walk it room by room.</p>
+    <div class="row"><button class="pill" id="begin">Begin the tour</button><a class="pill ghost" href="#enquire">Enquire</a></div>
+  </div>
+  <div class="hbar"><div class="toggle" role="group" aria-label="Time of day"><button class="on" data-t="day">Golden hour</button><button data-t="night">Blue hour</button></div></div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="intro">
+      <div><div class="label">The house</div><h2>Built on a ledge, with <em>the Pacific</em> on three sides.</h2></div>
+      <p>Solace Ridge sits at the end of a private drive lined with olive trees, oaks and agaves. Crisp white plaster is cut by tall bronze fins, every main room opens through floor-to-ceiling glass, and the primary suite is cantilevered out over the hillside toward the water. Inside: vein-cut travertine, Calacatta Gold, a blue marble fireplace and a glass elevator between floors.</p>
+    </div>
+    <div class="stats">
+      <div><b>4</b><span class="label">Bedrooms</span></div>
+      <div><b>4.5</b><span class="label">Baths</span></div>
+      <div><b>4,600</b><span class="label">Sq ft</span></div>
+      <div><b>75 ft</b><span class="label">Infinity pool</span></div>
+      <div><b>$14.95M</b><span class="label">Guide price</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tour" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="shead"><div><div class="label">Walk through</div><h2>The tour</h2></div><p>Start anywhere. The camera flies in from the air, through the front door and on through the house. Glowing points in each room open a closer look.</p></div>
+    <div class="route" id="route"></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="shead"><div><div class="label">Living here</div><h2>Features</h2></div></div>
+    <div class="feat">
+      <div><span class="label">Pool</span><h3>75 ft infinity edge</h3><p>Limestone-clad, heated and solar assisted, with an electric cover and a spa at the house end.</p></div>
+      <div><span class="label">Arrival</span><h3>Pivot door &amp; water walls</h3><p>A 4 m walnut pivot door between two sheets of falling water, at the end of an olive-lined drive.</p></div>
+      <div><span class="label">Moving between floors</span><h3>Glass elevator</h3><p>A round bronze-framed glass elevator at the heart of the living room, beside an open oak stair.</p></div>
+      <div><span class="label">Outdoors</span><h3>Fire pit &amp; outdoor kitchen</h3><p>Banquet seating around a sunken fire pit, a grill and bar under the roof overhang, dining for ten.</p></div>
+      <div><span class="label">Energy</span><h3>Solar with battery backup</h3><p>11 kW of solar, two home batteries and whole-house water filtration. Lights, shades and climate run from one app.</p></div>
+      <div><span class="label">Evenings in</span><h3>Private theatre</h3><p>A 144-inch screen, reference speakers and a flex studio for yoga, recording or a home office.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="details" style="background:var(--bg2)">
+  <div class="wrap spec">
+    <figure class="night"><img id="nightImg" loading="lazy" alt="Solace Ridge at blue hour"><figcaption>After sunset</figcaption></figure>
+    <div>
+      <div class="label">The details</div>
+      <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1;margin:14px 0 30px">At a glance</h2>
+      <div class="rows">
+        <div><span>Interior</span><b>4,600 sq ft</b></div>
+        <div><span>Lot</span><b>3.6 acres</b></div>
+        <div><span>Bedrooms / baths</span><b>4 / 4.5</b></div>
+        <div><span>Primary suite ceiling</span><b>14 ft</b></div>
+        <div><span>Garage</span><b>2 cars + EV</b></div>
+        <div><span>Views</span><b>Ocean &amp; canyon</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="enquire" class="enquire">
+  <img class="bgimg" id="enqImg" alt="">
+  <div class="bgfade"></div>
+  <div class="wrap form">
+    <div><div class="label">Private viewings</div><h2>See it <em>at sunset.</em></h2><p>Viewings are by appointment, timed for the last hour of light. Leave your details and the listing team will call you within one working day.</p></div>
+    <form id="form" novalidate>
+      <label for="fFirst">First name<input id="fFirst" name="first" autocomplete="given-name" required></label>
+      <label for="fLast">Last name<input id="fLast" name="last" autocomplete="family-name"></label>
+      <label class="full" for="fEmail">Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+      <label for="fPhone">Phone<input id="fPhone" name="phone" type="tel" autocomplete="tel"></label>
+      <label for="fWhen">Preferred time<select id="fWhen" name="when"><option>Weekday sunset</option><option>Weekend sunset</option><option>Morning</option><option>Video call</option></select></label>
+      <button class="pill full" type="submit">Request a viewing</button>
+      <div class="thanks"><h3>Thank you.</h3><p class="label">The listing team will be in touch shortly.</p></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div><div class="brand" style="margin-bottom:12px"><i></i>SOLACE RIDGE</div>Viewings by appointment</div>
+  <div style="max-width:520px">Concept home. Images and film are artist's impressions for illustration only. Sizes, features and price are indicative.</div>
+</footer>
+
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="ph" data-k="aerial"><img alt=""></div>
+  <div class="ph" data-k="arrival"><img alt="The front entry"></div>
+  <div class="ph" data-k="living"><img alt="The living room"></div>
+  <div class="ph" data-k="kitchen"><img alt="The kitchen"></div>
+  <div class="ph" data-k="terrace"><img alt="The pool terrace"></div>
+  <div class="ph" data-k="suite"><img alt="The primary suite"></div>
+  <div class="ph" data-k="bath"><img alt="The primary bath"></div>
+  <video id="vVid" muted playsinline preload="auto"></video>
+  <div class="vshade"></div>
+  <div class="vspots" id="vspots"></div>
+  <div class="vtop"><button class="back" id="vBack">← Back outside</button><span class="step" id="vStep"></span></div>
+  <div class="vinfo" id="vinfo"><div class="label" id="vLabel"></div><h2 id="vTitle"></h2><p id="vText"></p><div class="facts" id="vFacts"></div></div>
+  <div class="rooms" id="rooms"></div>
+  <a class="pill vbook" href="#enquire" id="vBook">Book a viewing</a>
+  <div class="detail" id="detail"><button class="x" id="dX" aria-label="Close">×</button><img id="dImg" alt=""><div><div class="label" id="dLabel"></div><h3 id="dTitle"></h3><p id="dText"></p></div></div>
+</div>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+const UP='https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/';
+const GEN='https://d8j0ntlcm91z4.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/hf_20261201_';
+const PHOTO={aerial:UP+'e6435c44-6285-4a2e-b9cf-0cdef87bf698.jpg',arrival:UP+'4bb0fa2e-968b-4add-b9e3-43d4705e8cb6.jpg',living:UP+'8d9e6223-cc3d-40dc-becd-bc7ecffcd57c.jpg',kitchen:UP+'e45bd296-b7bf-4e76-b824-31451db6d8b9.jpg',suite:UP+'f6ade519-0fcb-42e7-87e7-709dec03d14d.jpg',bath:UP+'5b93d791-8b5e-49e5-b0e6-36dba3682256.jpg',terrace:UP+'298e2b37-11ca-4ce4-9cf0-9188b8203868.jpg',night:UP+'de40bb3a-1a65-434f-a322-145271789756.jpg'};
+// Camera moves: each forward clip has a reversed twin, so every move works both ways.
+const CLIPS={
+ aerial_arrival:GEN+'085528_123f1b8b-3d2b-4950-a696-1e03b0adbd58.mp4', arrival_aerial:UP+'e18e4f89-e3d8-4193-b697-b0faff807d11.mp4',
+ arrival_living:GEN+'085528_58871d60-4b54-49f6-b9a2-1add6be27f4f.mp4', living_arrival:UP+'20dda777-b7e2-45a3-9739-b1e700bc3db6.mp4',
+ living_kitchen:GEN+'085527_f75e99cc-26d8-407a-bddc-42095a71d1c9.mp4', kitchen_living:UP+'5d994c78-dbce-448c-a855-38be76ae10e2.mp4',
+ living_terrace:GEN+'085530_00bdc0c0-18e7-41a9-b8ba-a060583bb4b9.mp4', terrace_living:UP+'0495e0e5-112f-4c14-9d4e-43eb22d425e5.mp4'
+};
+const ORDER=['arrival','living','kitchen','terrace','suite','bath'];
+const ROOMS={
+ arrival:{n:'Arrival',t:'The Arrival',l:'Ground floor · Entry',d:'Stepping stones over still water, two stone walls of falling water and a 4 m walnut door that pivots open onto the sea view.',f:[['Door','4 m walnut'],['Water walls','2'],['Path','Travertine']]},
+ living:{n:'Living',t:'The Living Room',l:'Ground floor · 860 sq ft',d:'Forty feet of glass onto the Pacific, a floor-to-ceiling blue marble fireplace and the glass elevator up to the suites.',f:[['Ceiling','12 ft'],['Glass','40 ft run'],['Aspect','West, ocean']]},
+ kitchen:{n:'Kitchen',t:'The Kitchen',l:'Ground floor · Chef\'s kitchen',d:'A long Calacatta Gold island, warm backlit glass cabinets and a bar whose bifold doors fold away to the terrace.',f:[['Island','16 ft'],['Range','48 in'],['Opens to','Terrace']]},
+ terrace:{n:'Terrace',t:'The Pool Terrace',l:'Outdoors · Sunset side',d:'The 75 ft limestone pool runs to the edge of the ridge. Behind it, a sunken fire pit, the outdoor kitchen and dining for ten.',f:[['Pool','75 ft'],['Seats','Fire pit, 10'],['Faces','Due west']]},
+ suite:{n:'Primary suite',t:'The Primary Suite',l:'Upper floor · Cantilevered',d:'The glass room that hangs over the hillside. Fourteen-foot ceilings, a linear fireplace and a private balcony above the sea.',f:[['Ceiling','14 ft'],['Balcony','Ocean'],['Closet','Walk-in']]},
+ bath:{n:'Primary bath',t:'The Primary Bath',l:'Upper floor · En suite',d:'Vein-cut travertine floor to ceiling, a carved stone tub at the window and a steam shower behind clear glass.',f:[['Stone','Travertine'],['Tub','Carved stone'],['Shower','Steam']]}
+};
+// Hotspots in 1600x900 picture space; close-ups are separate photoreal renders.
+const SPOTS={
+ arrival:[{x:735,y:420,t:'Walnut pivot door',l:'Arrival · Entry',d:'A single 4 m leaf of oiled walnut on a floor pivot, with a full-height bronze pull. It opens with one finger.',i:'085458_22f1ec8b-dc01-4db4-88f6-9cfa1ea5b2da'}],
+ living:[{x:1125,y:360,t:'Blue marble fireplace',l:'Living room · Feature',d:'Book-matched blue-veined marble from floor to ceiling, around a 6 ft linear gas fire.',i:'085349_042fb547-f53d-4059-9a4c-70d4b07f2391'},
+   {x:1465,y:330,t:'Glass elevator',l:'Living room · Between floors',d:'A round glass car in a bronze frame, serving the living floor, the suites and the garage.',i:'085351_91100d2a-ada4-4264-8a31-3caa3abe79dc'}],
+ kitchen:[{x:470,y:620,t:'Calacatta Gold island',l:'Kitchen · Centrepiece',d:'A 16 ft monolith of gold-veined Calacatta with mitred waterfall ends and a brushed bronze tap.',i:'085409_2cfce5e3-1a43-4ef0-92dd-b346a1a977bf'},
+   {x:120,y:250,t:'Backlit cabinets',l:'Kitchen · Display',d:'Glass-front cabinets lit from within, so glassware and ceramics glow after dark.',i:'085406_3a05b278-81dc-4079-9944-af3813293ab9'}],
+ terrace:[{x:400,y:600,t:'Fire pit lounge',l:'Terrace · Evenings',d:'A sunken stone fire pit with banquet seating, set where the last of the sun lands.',i:'085457_9bf766a6-c866-4159-b04b-a7d243ba5542'}],
+ suite:[{x:600,y:640,t:'The view from bed',l:'Primary suite · Sleep',d:'Wake facing the ocean through a corner of frameless glass. Sheers and blackouts close at a touch.',i:'085406_eb2e6aa4-9099-4c9b-9e30-acc174de97b3'}],
+ bath:[{x:830,y:585,t:'Stone soaking tub',l:'Primary bath · Bathing',d:'Carved from one block of stone and set at the window, with a floor-mounted bronze filler.',i:'085350_9cd8cdf6-11b7-4140-ab15-81543232a756'}]
+};
+// Pins on the aerial photo: where each room sits on the house.
+const PINS=[{k:'arrival',x:215,y:330,t:'Arrival'},{k:'living',x:640,y:435,t:'Living room'},{k:'suite',x:1170,y:285,t:'Primary suite'},{k:'terrace',x:950,y:590,t:'Infinity pool'}];
+
+const $=id=>document.getElementById(id);
+const hero=$('top');
+$('heroDay').src=PHOTO.aerial; $('heroNight').src=PHOTO.night; $('nightImg').src=PHOTO.night; $('enqImg').src=PHOTO.terrace;
+const loader=$('loader'); const done=()=>loader.classList.add('done');
+const hd=$('heroDay'); hd.decode?hd.decode().then(done,done):(hd.onload=done); setTimeout(done,4000);
+document.querySelector('.toggle').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; [...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b)); hero.classList.toggle('night',b.dataset.t==='night'); };
+
+// cover-fit placement for anything positioned in 1600x900 picture space
+function place(nodes,w,h){ const sc=Math.max(w/1600,h/900),ox=(w-1600*sc)/2,oy=(h-900*sc)/2; nodes.forEach(b=>{ b.style.left=(ox+b.dataset.x*sc)+'px'; b.style.top=(oy+b.dataset.y*sc)+'px'; }); }
+const pinsEl=$('pins');
+PINS.forEach(p=>{ const b=document.createElement('button'); b.className='pin'; b.dataset.x=p.x; b.dataset.y=p.y; b.setAttribute('aria-label','Tour: '+p.t); b.innerHTML='<i></i><span>'+p.t+'</span>'; b.onclick=()=>startTour(p.k); pinsEl.appendChild(b); });
+
+// tour route cards
+$('route').innerHTML=ORDER.map((k,i)=>`<button data-k="${k}"><img loading="lazy" src="${PHOTO[k]}" alt=""><div class="cap"><b>${ROOMS[k].t}</b><span>${String(i+1).padStart(2,'0')} / ${String(ORDER.length).padStart(2,'0')}</span></div></button>`).join('');
+$('route').onclick=e=>{ const b=e.target.closest('button'); if(b) startTour(b.dataset.k); };
+
+// viewer
+const viewer=$('viewer'), vVid=$('vVid'), phs=[...viewer.querySelectorAll('.ph')], vspots=$('vspots');
+phs.forEach(d=>d.querySelector('img').src=PHOTO[d.dataset.k]);
+$('rooms').innerHTML=ORDER.map(k=>`<button data-k="${k}">${ROOMS[k].n}</button>`).join('');
+function renderSpots(k){ vspots.innerHTML=''; (SPOTS[k]||[]).forEach(s=>{ const b=document.createElement('button'); b.className='spot'; b.dataset.x=s.x; b.dataset.y=s.y; b.setAttribute('aria-label',s.t); b.innerHTML='<i></i><span>'+s.t+'</span>'; b.onclick=e=>{ e.stopPropagation(); openDetail(s); }; vspots.appendChild(b); });
+  place([...vspots.children],innerWidth,innerHeight); requestAnimationFrame(()=>vspots.querySelectorAll('.spot').forEach(b=>b.style.opacity=1)); }
+function layout(){ const r=hero.getBoundingClientRect(); place([...pinsEl.children],r.width,r.height); place([...vspots.children],innerWidth,innerHeight); }
+layout(); addEventListener('resize',layout);
+function openDetail(s){ $('dImg').src=GEN+s.i+'.png'; $('dLabel').textContent=s.l; $('dTitle').textContent=s.t; $('dText').textContent=s.d; $('detail').classList.add('on'); $('vinfo').classList.add('fade'); }
+function closeDetail(){ $('detail').classList.remove('on'); $('vinfo').classList.remove('fade'); }
+$('dX').onclick=closeDetail;
+function preloadDetails(k){ (SPOTS[k]||[]).forEach(s=>{ const im=new Image(); im.src=GEN+s.i+'.png'; }); }
+
+let room=null, busy=false;
+function setInfo(k){
+  const r=ROOMS[k], i=$('vinfo'); i.classList.add('fade');
+  setTimeout(()=>{ $('vLabel').textContent=r.l; $('vTitle').textContent=r.t; $('vText').textContent=r.d; $('vFacts').innerHTML=r.f.map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join(''); i.classList.remove('fade'); },350);
+  [...$('rooms').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const n=ORDER.indexOf(k)+1; $('vStep').innerHTML=`<b>${String(n).padStart(2,'0')}</b> <span>/ ${String(ORDER.length).padStart(2,'0')}</span>`;
+}
+function showPh(k){ closeDetail(); preloadDetails(k); phs.forEach(im=>{ const on=im.dataset.k===k; if(on){ im.classList.remove('on'); void im.offsetWidth; } im.classList.toggle('on',on); }); renderSpots(k==='aerial'?null:k); }
+function playClip(key){ return new Promise(res=>{ const u=CLIPS[key]; if(!u) return res(false);
+  let settled=false; const fin=ok=>{ if(!settled){ settled=true; res(ok); } };
+  vVid.onended=()=>fin(true); vVid.onerror=()=>fin(false);
+  if(vVid.dataset.src!==u){ vVid.src=u; vVid.dataset.src=u; } else vVid.currentTime=0;
+  vVid.play().then(()=>{ vVid.classList.add('on'); setTimeout(()=>fin(true),(vVid.duration||5.1)*1000+700); }).catch(()=>fin(false)); }); }
+function endClip(){ setTimeout(()=>vVid.classList.remove('on'),80); viewer.classList.remove('moving'); }
+const warm={}; function prefetch(keys){ keys.forEach(k=>{ if(CLIPS[k]&&!warm[k]){ warm[k]=1; const l=document.createElement('link'); l.rel='preload'; l.as='video'; l.href=CLIPS[k]; document.head.appendChild(l);} }); }
+const nextFrom=k=>Object.keys(CLIPS).filter(x=>x.startsWith(k+'_'));
+// shortest chain of filmed moves between two places; null when one end has no film
+function route(a,b){ const q=[[a]], seen={[a]:1}; while(q.length){ const p=q.shift(), last=p[p.length-1]; if(last===b) return p;
+  nextFrom(last).forEach(key=>{ const n=key.split('_')[1]; if(!seen[n]){ seen[n]=1; q.push(p.concat(n)); } }); } return null; }
+async function travel(from,to){
+  const path=from?route(from,to):null;
+  if(path && path.length>1){ viewer.classList.add('moving');
+    for(let i=0;i<path.length-1;i++){ const ok=await playClip(path[i]+'_'+path[i+1]); if(!ok) break; }
+    showPh(to); endClip(); }
+  else showPh(to);
+}
+async function goRoom(k){
+  if(busy||k===room) return; busy=true; closeDetail(); setInfo(k);
+  await travel(room,k); room=k; busy=false; prefetch(nextFrom(k));
+}
+async function startTour(k){
+  if(busy) return; busy=true; k=k||'arrival';
+  document.body.style.overflow='hidden'; viewer.setAttribute('aria-hidden','false');
+  room=null; setInfo(k); viewer.classList.add('moving'); showPh('aerial'); viewer.classList.add('on');
+  await new Promise(r=>setTimeout(r,500));
+  await travel('aerial',k); room=k; busy=false; prefetch(nextFrom(k));
+}
+async function leave(){
+  if(busy) return; busy=true; closeDetail();
+  if(room==='arrival'){ viewer.classList.add('moving'); await playClip('arrival_aerial'); }
+  viewer.classList.remove('on'); viewer.setAttribute('aria-hidden','true'); document.body.style.overflow='';
+  setTimeout(()=>{ vVid.pause(); vVid.classList.remove('on'); viewer.classList.remove('moving'); },700); busy=false;
+}
+$('begin').onclick=()=>startTour('arrival');
+$('vBack').onclick=leave;
+$('vBook').onclick=()=>{ busy=false; room=null; leave(); };
+$('rooms').onclick=e=>{ const b=e.target.closest('button'); if(b) goRoom(b.dataset.k); };
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('detail').classList.contains('on')){ closeDetail(); return; } if(viewer.classList.contains('on')) leave(); lb.classList.remove('on'); }
+  if(viewer.classList.contains('on') && (e.key==='ArrowRight'||e.key==='ArrowLeft')){ const i=ORDER.indexOf(room)+(e.key==='ArrowRight'?1:-1); if(ORDER[i]) goRoom(ORDER[i]); } });
+setTimeout(()=>prefetch(['aerial_arrival']),1500);
+
+const lb=$('lb'); document.querySelector('.night').onclick=()=>{ lb.querySelector('img').src=PHOTO.night; lb.classList.add('on'); }; lb.onclick=()=>lb.classList.remove('on');
+$('form').onsubmit=e=>{ e.preventDefault(); const f=e.target; if(!f.first.value.trim()||!/\S+@\S+\.\S+/.test(f.email.value)){ (f.first.value.trim()?f.email:f.first).focus(); return; } f.classList.add('sent'); };
+const nav=$('nav'); addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+</script>
+
+</body>
+</html>
