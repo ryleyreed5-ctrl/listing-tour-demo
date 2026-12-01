@@ -243,6 +243,13 @@ footer{padding:50px clamp(16px,5vw,72px) 60px;border-top:1px solid var(--line);d
 .credit{font-size:11px;color:var(--dim);line-height:1.7;max-width:560px}
 .rooms{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 .rooms::-webkit-scrollbar{display:none}
+/* smooth tour: no Ken Burns drift on room stills (clips start from the exact still), loading ring while a clip buffers */
+.viewer .ph{z-index:0}.viewer .ph.on{animation:none!important;z-index:1}
+.viewer .ph.prev{opacity:1;transition:none}
+.viewer video{transition:opacity .4s ease!important}
+.viewer:after{content:"";position:absolute;z-index:7;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1px solid rgba(255,255,255,.18);border-top-color:rgba(255,240,215,.9);opacity:0;transition:opacity .3s;pointer-events:none;animation:spin 1s linear infinite}
+.viewer.wait:after{opacity:1;transition-delay:.35s}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -374,7 +381,6 @@ footer{padding:50px clamp(16px,5vw,72px) 60px;border-top:1px solid var(--line);d
   <div class="ph" data-k="kitchen"><img alt="The kitchen"></div>
   <div class="ph" data-k="suite"><img alt="The loft suite"></div>
   <div class="ph" data-k="deck"><img alt="The deck and hot tub"></div>
-  <video id="vVid" muted playsinline preload="auto"></video>
   <div class="vshade"></div>
   <div class="vtop"><button class="back" id="vBack">← Outside</button><span class="label">Larch Hollow · 3D tour</span></div>
   <div class="vinfo" id="vinfo"><div class="label" id="vLabel">Main level</div><h2 id="vTitle">The Great Room</h2><p id="vText"></p><div class="facts" id="vFacts"></div></div>
@@ -430,7 +436,7 @@ function placeDoor(){ const h=$('top').getBoundingClientRect(), w=h.width, hh=h.
 placeDoor(); addEventListener('resize',placeDoor);
 
 // viewer
-const viewer=$('viewer'), vVid=$('vVid'), phs=[...viewer.querySelectorAll('.ph')];
+const viewer=$('viewer'), phs=[...viewer.querySelectorAll('.ph')];
 phs.forEach(d=>d.querySelector('img').src=PHOTO[d.dataset.k]);
 phs.forEach(d=>{ (SPOTS[d.dataset.k]||[]).forEach(s=>{ const b=document.createElement('button'); b.className='spot'; b.dataset.x=s.x; b.dataset.y=s.y; b.setAttribute('aria-label',s.t); b.innerHTML='<i></i><span>'+s.t+'</span>'; b.onclick=e=>{ e.stopPropagation(); openDetail(s); }; d.appendChild(b); }); });
 function placeSpots(){ const w=innerWidth,h=innerHeight,sc=Math.max(w/1600,h/900),ox=(w-1600*sc)/2,oy=(h-900*sc)/2;
@@ -446,18 +452,29 @@ function setInfo(k){
   setTimeout(()=>{ $('vLabel').textContent=r.l; $('vTitle').textContent=r.t; $('vText').textContent=r.d; $('vFacts').innerHTML=r.f.map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join(''); i.classList.remove('fade'); },350);
   [...$('rooms').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));
 }
-function showPh(k){ closeDetail(); preloadDetails(k); phs.forEach(im=>{ const on=im.dataset.k===k; if(on){ im.classList.remove('on'); void im.offsetWidth; } im.classList.toggle('on',on); }); }
-function playClip(key){ return new Promise(res=>{ const u=CLIPS[key]; if(!u) return res(false);
-  let settled=false; const fin=ok=>{ if(!settled){ settled=true; res(ok); } };
-  vVid.onended=()=>fin(true); vVid.onerror=()=>fin(false);
-  if(vVid.dataset.src!==u){ vVid.src=u; vVid.dataset.src=u; } else vVid.currentTime=0;
-  vVid.play().then(()=>{ vVid.classList.add('on'); setTimeout(()=>fin(true),(vVid.duration||5.1)*1000+600); }).catch(()=>fin(false)); }); }
-function endClip(){ setTimeout(()=>vVid.classList.remove('on'),80); viewer.classList.remove('moving'); }
-const warm={}; function prefetch(keys){ keys.forEach(k=>{ if(CLIPS[k]&&!warm[k]){ warm[k]=1; const l=document.createElement('link'); l.rel='preload'; l.as='video'; l.href=CLIPS[k]; document.head.appendChild(l);} }); }
+function showPh(k){ closeDetail(); preloadDetails(k); phs.forEach(im=>{ const on=im.dataset.k===k; if(!on&&im.classList.contains('on')){ im.classList.add('prev'); clearTimeout(im._t); im._t=setTimeout(()=>im.classList.remove('prev'),1000); } if(on) im.classList.remove('prev'); im.classList.toggle('on',on); }); }
+// Clip engine: one preloaded <video> per move, so a move starts instantly and chained moves hand over frame-to-frame with no black gap.
+const pool={}, vshadeEl=viewer.querySelector('.vshade'); let cur=null;
+function vidFor(key){ let v=pool[key]; if(v) return v; v=document.createElement('video'); v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='auto'; v.src=CLIPS[key]; viewer.insertBefore(v,vshadeEl); v.load(); return pool[key]=v; }
+function prefetch(keys){ keys.forEach(k=>{ if(CLIPS[k]) vidFor(k); }); }
+function playClip(key){ return new Promise(res=>{ if(!CLIPS[key]) return res(false);
+  const v=vidFor(key); let settled=false, wd=0;
+  const fin=ok=>{ if(settled) return; settled=true; clearTimeout(wd); v.onended=v.onerror=v.onplaying=v.onwaiting=null; viewer.classList.remove('wait'); res(ok); };
+  const arm=()=>{ clearTimeout(wd); const left=(isFinite(v.duration)?v.duration-v.currentTime:6); wd=setTimeout(()=>fin(true),left*1000+1500); };
+  v.onended=()=>fin(true); v.onerror=()=>fin(false);
+  v.onwaiting=()=>{ clearTimeout(wd); wd=setTimeout(()=>fin(false),15000); viewer.classList.add('wait'); };
+  v.onplaying=()=>{ viewer.classList.remove('wait'); arm(); };
+  try{ v.currentTime=0; }catch(e){}
+  if(v.readyState<3) viewer.classList.add('wait');
+  wd=setTimeout(()=>fin(false),20000);
+  v.play().then(()=>{ const show=()=>{ const old=cur; if(old&&old!==v) old.style.zIndex=2; v.style.zIndex=3; v.classList.add('on'); cur=v; if(old&&old!==v) setTimeout(()=>{ old.classList.remove('on'); old.pause(); },450); };
+    if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else show(); }).catch(()=>fin(false)); }); }
+function endClip(){ const v=cur; cur=null; viewer.classList.remove('wait'); void viewer.offsetWidth; setTimeout(()=>{ if(v){ v.classList.remove('on'); v.pause(); } },120); requestAnimationFrame(()=>viewer.classList.remove('moving')); }
+function stopClips(){ Object.values(pool).forEach(v=>{ v.pause(); v.classList.remove('on'); }); cur=null; viewer.classList.remove('wait'); }
 function path(a,b){ const q=[[a]], seen={[a]:1}; while(q.length){ const p=q.shift(), n=p[p.length-1]; if(n===b) return p; (LINKS[n]||[]).forEach(m=>{ if(!seen[m]){ seen[m]=1; q.push(p.concat(m)); } }); } return [a,b]; }
 async function goRoom(k){
   if(busy||k===room) return; busy=true; closeDetail(); setInfo(k);
-  const p=path(room,k); viewer.classList.add('moving');
+  const p=path(room,k); prefetch(p.slice(1).map((n,i)=>p[i]+'_'+n)); viewer.classList.add('moving');
   for(let i=0;i<p.length-1;i++){ const ok=await playClip(p[i]+'_'+p[i+1]); if(!ok) break; }
   showPh(k); endClip(); room=k; busy=false;
   prefetch((LINKS[k]||[]).map(n=>k+'_'+n));
@@ -476,12 +493,12 @@ async function leave(){
   if(room!=='great'){ const p=path(room,'great'); viewer.classList.add('moving'); for(let i=0;i<p.length-1;i++) await playClip(p[i]+'_'+p[i+1]); room='great'; }
   viewer.classList.add('moving'); await playClip('back');
   viewer.classList.remove('on'); viewer.setAttribute('aria-hidden','true'); document.body.style.overflow='';
-  setTimeout(()=>{ vVid.pause(); vVid.classList.remove('on'); viewer.classList.remove('moving'); },700); busy=false;
+  setTimeout(()=>{ stopClips(); viewer.classList.remove('moving'); },700); busy=false;
 }
 $('vBack').onclick=leave;
-door.onclick=()=>enterHome(); $('heroEnter').onclick=()=>enterHome();
-setTimeout(()=>prefetch(['fly']),1500);
-$('vBook').onclick=()=>{ viewer.classList.remove('on','moving'); viewer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; vVid.pause(); busy=false; };
+door.onclick=()=>enterHome(); ['pointerenter','touchstart'].forEach(ev=>{ door.addEventListener(ev,()=>prefetch(['fly']),{passive:true}); $('heroEnter').addEventListener(ev,()=>prefetch(['fly']),{passive:true}); }); $('heroEnter').onclick=()=>enterHome();
+setTimeout(()=>prefetch(['fly']),600);
+$('vBook').onclick=()=>{ viewer.classList.remove('on','moving'); viewer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; stopClips(); busy=false; };
 $('rooms').onclick=e=>{ const b=e.target.closest('button'); if(b) goRoom(b.dataset.k); };
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('detail').classList.contains('on')){ closeDetail(); return; } if(viewer.classList.contains('on')) leave(); lb.classList.remove('on'); } });
 
