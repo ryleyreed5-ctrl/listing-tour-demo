@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avyo · 3D Property Walkthroughs</title>
+<meta name="description" content="Interactive 3D walkthrough sites for luxury listings and pre-construction projects. Fly through the glass, walk room to room, from one link.">
+<meta property="og:title" content="Avyo · 3D Property Walkthroughs">
+<meta property="og:description" content="Homes buyers can walk through before they visit. Five live demos.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/864ad02c-79f1-4df3-84af-5e0af52be671.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a08; --bg2:#13110e; --ink:#f4ede2; --muted:#b9ad9a; --dim:#857a69;
+  --gold:#d6b27a; --line:rgba(244,237,226,.13);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+.label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;background:var(--ink);color:#16120d;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:transform .3s,background .3s}
+.pill:hover{transform:translateY(-2px);background:var(--gold)}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid rgba(244,237,226,.4)}
+.pill.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,4vw,48px);transition:background .4s,padding .4s}
+nav.solid{background:rgba(11,10,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.logo{font:500 22px/1 var(--serif);letter-spacing:.32em;text-transform:uppercase}
+.logo b{color:var(--gold);font-weight:500}
+nav .links{display:flex;gap:28px;align-items:center}
+nav .links a.t{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+nav .links a.t:hover{color:var(--ink)}
+nav .pill{padding:11px 20px}
+@media(max-width:720px){nav .links a.t{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.hero .slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 2s ease,transform 9s linear}
+.hero .slide.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.55) 0%,rgba(11,10,8,.05) 35%,rgba(11,10,8,.25) 60%,var(--bg) 100%),linear-gradient(90deg,rgba(11,10,8,.7),transparent 65%)}
+.heroCopy{position:absolute;z-index:2;left:clamp(16px,5vw,72px);right:clamp(16px,5vw,72px);bottom:clamp(80px,13vh,140px);max-width:760px}
+.heroCopy h1{font:400 clamp(48px,8vw,118px)/.9 var(--serif);letter-spacing:-.01em;margin:20px 0 24px}
+.heroCopy h1 em{color:var(--gold)}
+.heroCopy p{color:var(--muted);font-size:clamp(15px,1.4vw,17px);max-width:480px;margin-bottom:32px}
+.heroCopy .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.caption{position:absolute;z-index:2;right:clamp(16px,5vw,72px);bottom:clamp(80px,13vh,140px);text-align:right}
+.caption .n{font:italic 400 26px/1 var(--serif);color:var(--ink);margin-top:8px}
+.dots{display:flex;gap:6px;justify-content:flex-end;margin-top:14px}
+.dots i{width:22px;height:2px;background:rgba(244,237,226,.25);transition:background .4s}
+.dots i.on{background:var(--gold)}
+@media(max-width:820px){.caption{display:none}}
+.scroll{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:translateX(-50%) scaleY(0);transform-origin:top}50%{transform:translateX(-50%) scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:translateX(-50%) scaleY(0);transform-origin:bottom}}
+
+/* intro */
+.intro{padding:clamp(80px,12vw,150px) 0 clamp(50px,7vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:end}
+.intro h2{font:400 clamp(34px,4.6vw,62px)/1.02 var(--serif)}
+.intro h2 em{color:var(--gold)}
+.intro p{color:var(--muted);max-width:52ch}
+.stats{display:flex;gap:clamp(24px,4vw,56px);margin-top:30px;flex-wrap:wrap}
+.stats b{display:block;font:400 40px/1 var(--serif);color:var(--ink)}
+.stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:820px){.intro{grid-template-columns:1fr}}
+
+/* work */
+.work{padding-bottom:clamp(60px,9vw,120px)}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid var(--line);padding-top:26px;margin-bottom:34px}
+.sechead h3{font:400 clamp(28px,3vw,40px)/1 var(--serif)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.card{grid-column:span 6;position:relative;display:block;border-radius:6px;overflow:hidden;background:var(--bg2);aspect-ratio:4/3;isolation:isolate}
+.card.wide{grid-column:span 12;aspect-ratio:21/9}
+.card.third{grid-column:span 4;aspect-ratio:4/5}
+.card .media{position:absolute;inset:0;z-index:-2}
+.card img,.card video{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.card video{position:absolute;inset:0;opacity:0}
+.card.playing video{opacity:1}
+.card:hover img,.card:hover video{transform:scale(1.045)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,10,8,.45) 0%,transparent 30%,transparent 45%,rgba(11,10,8,.92) 100%)}
+.card .top{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;gap:12px}
+.tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;padding:7px 11px;border-radius:999px;background:rgba(11,10,8,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);white-space:nowrap}
+.tag.gold{color:#16120d;background:var(--gold);border-color:var(--gold)}
+.card .bot{position:absolute;left:24px;right:24px;bottom:24px}
+.card h4{font:400 clamp(32px,3.6vw,54px)/.95 var(--serif)}
+.card h4 em{color:var(--gold)}
+.card p{color:var(--muted);font-size:14.5px;max-width:46ch;margin-top:12px}
+.card .go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.card .go i{display:inline-block;width:28px;height:1px;background:var(--gold);transition:width .4s}
+.card:hover .go i{width:52px}
+.card .ix{font:italic 400 15px/1 var(--serif);color:var(--muted)}
+@media(max-width:900px){.card,.card.third{grid-column:span 12;aspect-ratio:4/5}.card.wide{aspect-ratio:4/5}}
+@media(min-width:901px) and (max-width:1100px){.card.third{grid-column:span 6}.card.third:last-child{grid-column:span 12;aspect-ratio:21/9}}
+
+/* how */
+.how{border-top:1px solid var(--line);padding:clamp(60px,9vw,110px) 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.step b{display:block;font:italic 400 44px/1 var(--serif);color:var(--gold);margin-bottom:16px}
+.step h5{font:400 26px/1.1 var(--serif);margin-bottom:10px}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.contact{position:relative;overflow:hidden;padding:clamp(90px,13vw,170px) 0;text-align:center;background:center/cover no-repeat}
+.contact::before{content:"";position:absolute;inset:0;background:rgba(11,10,8,.78)}
+.contact .wrap{position:relative}
+.contact h2{font:400 clamp(40px,6.4vw,92px)/.95 var(--serif);margin:20px auto 22px;max-width:14ch}
+.contact h2 em{color:var(--gold)}
+.contact p{color:var(--muted);max-width:52ch;margin:0 auto 36px}
+.contact .ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero .slide{transition:opacity .6s}.reveal{opacity:1;transform:none}.scroll{animation:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#top">Avy<b>o</b></a>
+  <div class="links">
+    <a class="t" href="#work">Work</a>
+    <a class="t" href="#how">Process</a>
+    <a class="pill" href="#contact">Start a project</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="slide on" style="background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/864ad02c-79f1-4df3-84af-5e0af52be671.jpg')"></div>
+  <div class="slide" style="background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/0e2afdce-247c-4c76-87a5-bfaa22100974.jpg')"></div>
+  <div class="slide" style="background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/e6435c44-6285-4a2e-b9cf-0cdef87bf698.jpg')"></div>
+  <div class="heroCopy">
+    <span class="label">Avyo · 3D property walkthroughs</span>
+    <h1>Walk in before <em>you visit.</em></h1>
+    <p>Cinematic, interactive websites for luxury listings and pre-construction projects. Buyers fly through the glass, move room to room and tap around the space, all from one link.</p>
+    <div class="ctas"><a class="pill" href="#work">See the work</a><a class="pill ghost" href="#contact">Book a sample build</a></div>
+  </div>
+  <div class="caption"><span class="label">Now showing</span><div class="n" id="capName">Aurelia Residences</div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="wrap intro reveal">
+    <div>
+      <span class="label">The idea</span>
+      <h2 style="margin-top:18px">Photos show a home. <em>This lets buyers stand in it.</em></h2>
+    </div>
+    <div>
+      <p>Every site is built from your renderings or listing photos. It works on any phone, loads from a single link you can text, post or put on a sign, and it gives your seller something no other agent is showing them.</p>
+      <div class="stats"><div><b>5</b><span>Live demos</span></div><div><b>1 link</b><span>No app, no headset</span></div><div><b>~1 week</b><span>From photos to live</span></div></div>
+    </div>
+  </section>
+
+  <section class="wrap work" id="work">
+    <div class="sechead reveal"><h3>Selected work</h3><span class="label">Tap any project to open it live</span></div>
+    <div class="grid">
+      <a class="card wide reveal" href="../aurelia/" data-video="https://d8j0ntlcm91z4.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/hf_20261201_075524_eae39d30-e823-4500-9784-4b0d539e515b.mp4">
+        <div class="media"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/864ad02c-79f1-4df3-84af-5e0af52be671.jpg" alt="Aurelia Residences glass tower at dusk" loading="lazy"></div>
+        <div class="top"><span class="tag gold">Pre-construction tower</span><span class="ix">01</span></div>
+        <div class="bot">
+          <h4>Aurelia <em>Residences</em></h4>
+          <p>A tower sales site for a building that doesn't exist yet. Hover a floor, fly through the glass into the residence, and walk room to room with availability, gallery and enquiry built in.</p>
+          <span class="go"><i></i>Enter the tower</span>
+        </div>
+      </a>
+      <a class="card reveal" href="../larch-hollow/" data-video="https://d8j0ntlcm91z4.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/hf_20261201_085311_a7412fbd-1884-4ffb-a8a1-7d2c653805cd.mp4">
+        <div class="media"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/0e2afdce-247c-4c76-87a5-bfaa22100974.jpg" alt="Larch Hollow A-frame cabin in snow at blue hour" loading="lazy"></div>
+        <div class="top"><span class="tag">Mountain cabin</span><span class="ix">02</span></div>
+        <div class="bot">
+          <h4>Larch <em>Hollow</em></h4>
+          <p>A snowy A-frame at blue hour. Glide from the great room to the kitchen, suite and deck, with ten hotspots to explore.</p>
+          <span class="go"><i></i>Walk the cabin</span>
+        </div>
+      </a>
+      <a class="card reveal" href="../solace-ridge/" data-video="https://d8j0ntlcm91z4.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/hf_20261201_085528_123f1b8b-3d2b-4950-a696-1e03b0adbd58.mp4">
+        <div class="media"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/e6435c44-6285-4a2e-b9cf-0cdef87bf698.jpg" alt="Solace Ridge modern hillside home above the Pacific" loading="lazy"></div>
+        <div class="top"><span class="tag">Modern estate</span><span class="ix">03</span></div>
+        <div class="bot">
+          <h4>Solace <em>Ridge</em></h4>
+          <p>A hillside home above the Pacific. Drop in from the air, arrive at the door and move through living, kitchen and terrace, day or night.</p>
+          <span class="go"><i></i>Fly in</span>
+        </div>
+      </a>
+      <a class="card third reveal" href="../aurelia-3d/">
+        <div class="media"><img src="aurelia-3d.jpg" alt="Real-time 3D model of the Aurelia tower at sunset" loading="lazy"></div>
+        <div class="top"><span class="tag">Real-time 3D</span><span class="ix">04</span></div>
+        <div class="bot">
+          <h4>Aurelia <em>Live 3D</em></h4>
+          <p>The same tower as a live 3D model. Drag to orbit, then watch each view dissolve into a photoreal still.</p>
+          <span class="go"><i></i>Open the model</span>
+        </div>
+      </a>
+      <a class="card third reveal" href="../">
+        <div class="media"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/dedff81d-0e27-42d9-9175-0837b6efc4c6.jpg" alt="Loft 401 at The Brickyard Lofts" loading="lazy"></div>
+        <div class="top"><span class="tag">Single listing</span><span class="ix">05</span></div>
+        <div class="bot">
+          <h4>The <em>Brickyard</em> Lofts</h4>
+          <p>A single-listing site for a downtown loft: scroll-through photo tour, payment estimate, showing requests and a yard-sign QR code.</p>
+          <span class="go"><i></i>View the listing</span>
+        </div>
+      </a>
+      <a class="card third reveal" href="#contact" style="background:linear-gradient(160deg,#1c1813,#0f0d0a)">
+        <div class="top"><span class="tag">Your listing</span><span class="ix">06</span></div>
+        <div class="bot">
+          <h4>Your <em>property</em> next</h4>
+          <p>Send me one listing or one set of renderings. I'll build the walkthrough as a sample so you can judge it on your own home.</p>
+          <span class="go"><i></i>Request a sample</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="reveal"><span class="label">Process</span><h3 style="font:400 clamp(30px,3.6vw,48px)/1.02 var(--serif);margin-top:16px;max-width:18ch">From listing photos to a walkthrough in about a week.</h3></div>
+      <div class="steps">
+        <div class="step reveal"><b>i.</b><h5>Send the property</h5><p>Listing photos, floor plans or architectural renderings. Nothing needs to be built yet.</p></div>
+        <div class="step reveal"><b>ii.</b><h5>I build the journey</h5><p>Cinematic fly-ins, room-to-room moves and tap-to-explore hotspots, styled to the home.</p></div>
+        <div class="step reveal"><b>iii.</b><h5>Share one link</h5><p>Text it to buyers, post it, add it to the MLS remarks or print it as a QR on the sign.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" style="background-image:url('https://d2ol7oe51mr4n9.cloudfront.net/user_3MZoAPUkS8aKs9b670azWEE9wx0/c3388ab1-cc86-45ce-a55c-4ccd52361a42.jpg')">
+    <div class="wrap reveal">
+      <span class="label">Start a project</span>
+      <h2>Let buyers <em>walk through</em> your next listing.</h2>
+      <p>The first walkthrough is a sample built for your own property. If it isn't useful, there's no charge.</p>
+      <div class="ctas"><a class="pill" href="mailto:ryley@avyo.net?subject=3D%20walkthrough%20for%20my%20listing">Email Ryley</a><a class="pill ghost" href="tel:+12098014891">Call (209) 801-4891</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Avyo · Interactive property websites</span><span>ryley@avyo.net</span></div></footer>
+
+<script>
+// nav background after the hero
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// hero slideshow
+const slides=[...document.querySelectorAll('.hero .slide')],dots=[...document.querySelectorAll('#dots i')];
+const names=['Aurelia Residences','Larch Hollow','Solace Ridge'],cap=document.getElementById('capName');
+let cur=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setInterval(()=>{slides[cur].classList.remove('on');dots[cur].classList.remove('on');cur=(cur+1)%slides.length;slides[cur].classList.add('on');dots[cur].classList.add('on');cap.textContent=names[cur];},reduce?9000:6000);
+
+// scroll reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// hover (desktop) or in-view (touch) plays a walkthrough clip on the card
+const hoverable=matchMedia('(hover: hover)').matches;
+document.querySelectorAll('.card[data-video]').forEach(card=>{
+  let v=null;
+  const ensure=()=>{if(v)return v;v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.src=card.dataset.video;card.querySelector('.media').appendChild(v);v.addEventListener('playing',()=>card.classList.add('playing'));return v;};
+  const play=()=>{if(reduce)return;ensure().play().catch(()=>{});};
+  const stop=()=>{if(v){v.pause();card.classList.remove('playing');}};
+  if(hoverable){card.addEventListener('mouseenter',play);card.addEventListener('mouseleave',stop);card.addEventListener('focus',play);card.addEventListener('blur',stop);}
+  else{new IntersectionObserver(es=>es.forEach(e=>e.intersectionRatio>.6?play():stop()),{threshold:[0,.6]}).observe(card);}
+});
+</script>
+</body>
+</html>
