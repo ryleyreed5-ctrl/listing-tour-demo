@@ -183,8 +183,8 @@ import { Water } from 'three/addons/objects/Water.js';
 const texLoader = new THREE.TextureLoader();
 const gltfLoader = new GLTFLoader();
 const loadTex = (u, srgb=false, rep=[1,1]) => new Promise(res=>texLoader.load(u, t=>{ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy=8; if(srgb) t.colorSpace=THREE.SRGBColorSpace; res(t); }));
-// binary assets ship as base64 text so they can be hosted anywhere static
-const loadBin = async u => { const t = (await (await fetch(u+'.b64.txt')).text()).trim(); const b = atob(t); const a = new Uint8Array(b.length); for(let i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a.buffer; };
+// binary assets are served raw by GitHub Pages
+const loadBin = async u => (await fetch(u)).arrayBuffer();
 const loadGLB = async u => (await gltfLoader.parseAsync(await loadBin(u), '')).scene;
 const loadHDR = async u => { const L = new RGBELoader(); const d = L.parse(await loadBin(u)); const t = new THREE.DataTexture(d.data, d.width, d.height, THREE.RGBAFormat, d.type); t.colorSpace = THREE.LinearSRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps=false; t.flipY = true; t.needsUpdate = true; return t; };
 const [hdr, woodD, woodR, woodB, grassT, waterN, sofaM, chairM, vaseM, plantM] = await Promise.all([
