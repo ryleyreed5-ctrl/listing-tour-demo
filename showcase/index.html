@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avyo Real Estate Demos</title>
+<meta name="description" content="Five live demos from Avyo: two property walkthroughs, a single-listing page and two agent websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one dark showroom. A short left-aligned intro, then three shelves of demos ordered the way an agent would use them: a listing first, the agent's site last. Single dark look by choice. */
+:root{
+  --bg:#0e1413; --panel:#151d1b; --ink:#f1ece2; --muted:#a9b0a8; --line:rgba(241,236,226,.13);
+  --brass:#d8b072; --pine:#7fb79f;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header{padding:clamp(40px,7vw,84px) 0 clamp(28px,4vw,44px);border-bottom:1px solid var(--line)}
+.brand{font:600 14px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+h1{font:500 clamp(34px,5.4vw,60px)/1.05 var(--display);letter-spacing:-.015em;margin:18px 0 16px;max-width:17ch;text-wrap:balance}
+.lede{color:var(--muted);max-width:60ch}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.jump a{font:500 14px/1 var(--body);text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.jump a:hover{border-color:var(--brass);color:var(--brass)}
+section{padding:clamp(36px,5vw,60px) 0;border-bottom:1px solid var(--line)}
+.shelf{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.shelf h2{font:500 clamp(24px,2.6vw,30px)/1.15 var(--display);text-wrap:balance}
+.shelf .for{color:var(--muted);font-size:15.5px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;min-width:0}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--brass);transform:translateY(-2px)}
+.card:focus-visible,.jump a:focus-visible,.contact a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.art{aspect-ratio:16/9;display:block;width:100%}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--pine)}
+.card h3{font:500 25px/1.15 var(--display)}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{list-style:none;display:grid;gap:6px;font-size:15px;margin-top:2px}
+.card li{padding-left:16px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brass)}
+.open{margin-top:auto;padding-top:12px;font:600 15px/1 var(--body);color:var(--brass)}
+.open::after{content:" \2192"}
+.offer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.offer h2{font:500 clamp(26px,3.4vw,38px)/1.12 var(--display);max-width:20ch;text-wrap:balance}
+.offer p{color:var(--muted);margin-top:12px;max-width:52ch}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:grid;gap:8px}
+.contact strong{font:500 22px/1.2 var(--display)}
+.contact a{color:var(--brass);text-decoration:none;font-weight:500}
+.contact a:hover{text-decoration:underline}
+footer{padding:26px 0 44px;color:var(--muted);font-size:14px;max-width:80ch}
+@media (max-width:760px){.shelf,.offer{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">Avyo · Sonora, CA</div>
+  <h1>What your listings and your website could look like</h1>
+  <p class="lede">Five live demos, all built by Avyo. Open any of them on your phone or computer. Each opens in a new tab, so this page stays here to come back to.</p>
+  <nav class="jump" aria-label="Demo groups">
+    <a href="#walkthroughs">Property walkthroughs</a>
+    <a href="#listing-page">Listing page</a>
+    <a href="#agent-sites">Agent websites</a>
+    <a href="#free-page">Free page offer</a>
+  </nav>
+</header>
+
+<section id="walkthroughs">
+  <div class="shelf">
+    <div>
+      <h2>Property walkthroughs</h2>
+      <p class="for">For a listing you want buyers to picture themselves in. They fly in, move room to room and open close-ups, all from a text link.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://ryleyreed5-ctrl.github.io/listing-tour-demo/larch-hollow/" target="_blank" rel="noopener">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration of an A-frame cabin among pines at dusk">
+          <rect width="320" height="180" fill="#1b2420"/><circle cx="238" cy="52" r="20" fill="#d8b072" opacity=".85"/>
+          <path d="M0 132 60 96l44 26 50-34 58 36 52-30 56 34v48H0z" fill="#22302a"/>
+          <path d="M160 58 112 150h96z" fill="#0e1413" stroke="#d8b072" stroke-width="2"/><path d="M160 80 134 150h52z" fill="#d8b072" opacity=".8"/>
+          <g fill="#132019"><path d="M52 150 68 100l16 50zM232 150l14-44 14 44zM270 150l12-36 12 36zM22 150l10-30 10 30z"/></g>
+          <rect y="150" width="320" height="30" fill="#0e1413"/>
+        </svg>
+        <div class="body">
+          <span class="kind">Cabin</span>
+          <h3>Larch Hollow</h3>
+          <p>A modern A-frame cabin shown as a guided walkthrough.</p>
+          <ul><li>Fly in through the glass front</li><li>Walk from room to room</li><li>Tap hotspots for close-ups</li></ul>
+          <span class="open">Open the cabin walkthrough</span>
+        </div>
+      </a>
+      <a class="card" href="https://ryleyreed5-ctrl.github.io/listing-tour-demo/solace-ridge/" target="_blank" rel="noopener">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration of a flat-roofed modern home on a hillside above the ocean">
+          <rect width="320" height="180" fill="#16222a"/><rect y="104" width="320" height="76" fill="#1f3a44"/>
+          <path d="M0 104h320" stroke="#8fc3c4" stroke-width="1" opacity=".6"/><circle cx="70" cy="74" r="18" fill="#d8b072" opacity=".85"/>
+          <path d="M120 180 190 120h130v60z" fill="#101917"/>
+          <rect x="176" y="78" width="124" height="6" fill="#f1ece2"/><rect x="186" y="84" width="104" height="38" fill="#0e1413" stroke="#f1ece2" stroke-width="1.5"/>
+          <path d="M194 90h40v28h-40zM240 90h42v28h-42z" fill="#d8b072" opacity=".8"/><rect x="160" y="122" width="150" height="5" fill="#f1ece2"/>
+        </svg>
+        <div class="body">
+          <span class="kind">Modern home</span>
+          <h3>Solace Ridge</h3>
+          <p>A hillside home above the Pacific, toured on film.</p>
+          <ul><li>Fly in from the air</li><li>Walk room to room on video</li><li>Open close-ups of the finishes</li></ul>
+          <span class="open">Open the home walkthrough</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="listing-page">
+  <div class="shelf">
+    <div>
+      <h2>Single-listing page</h2>
+      <p class="for">One page per listing, built from the listing's own photos. Made to text to buyers or put behind a QR code on the yard sign.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://ryleyreed5-ctrl.github.io/listing-tour-demo/" target="_blank" rel="noopener">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration of a brick loft building with lit windows">
+          <rect width="320" height="180" fill="#211a17"/><rect x="70" y="26" width="180" height="154" fill="#3a2a23"/>
+          <g fill="#d8b072"><rect x="88" y="44" width="30" height="34" opacity=".9"/><rect x="130" y="44" width="30" height="34" opacity=".35"/><rect x="172" y="44" width="30" height="34" opacity=".8"/><rect x="214" y="44" width="22" height="34" opacity=".3"/>
+          <rect x="88" y="92" width="30" height="34" opacity=".3"/><rect x="130" y="92" width="30" height="34" opacity=".85"/><rect x="172" y="92" width="30" height="34" opacity=".4"/><rect x="214" y="92" width="22" height="34" opacity=".9"/></g>
+          <rect x="146" y="140" width="28" height="40" fill="#0e1413"/><rect y="172" width="320" height="8" fill="#0e1413"/>
+        </svg>
+        <div class="body">
+          <span class="kind">Listing page</span>
+          <h3>Loft 401, The Brickyard Lofts</h3>
+          <p>Everything a buyer needs for one home, on one page.</p>
+          <ul><li>Photo tour you scroll room by room</li><li>Payment estimate buyers can adjust</li><li>Showing request and open house times</li><li>Printable flyer with a yard-sign QR code</li></ul>
+          <span class="open">Open the listing page</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="agent-sites">
+  <div class="shelf">
+    <div>
+      <h2>Agent websites</h2>
+      <p class="for">A full site for an agent or an office, with every listing in one place.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://ryleyreed5-ctrl.github.io/realtors/larkspur-pine/" target="_blank" rel="noopener">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration of a website with listing cards">
+          <rect width="320" height="180" fill="#e9e3d6"/><rect x="34" y="24" width="252" height="156" rx="8" fill="#fbf8f1"/>
+          <rect x="34" y="24" width="252" height="18" rx="8" fill="#d9d1bf"/><g fill="#a89f8a"><circle cx="46" cy="33" r="3"/><circle cx="56" cy="33" r="3"/><circle cx="66" cy="33" r="3"/></g>
+          <rect x="50" y="56" width="110" height="9" rx="2" fill="#1b3a2e"/><rect x="50" y="72" width="76" height="6" rx="2" fill="#a89f8a"/>
+          <g fill="#7fb79f"><rect x="50" y="96" width="66" height="60" rx="5"/><rect x="127" y="96" width="66" height="60" rx="5" opacity=".7"/><rect x="204" y="96" width="66" height="60" rx="5" opacity=".45"/></g>
+        </svg>
+        <div class="body">
+          <span class="kind">Agent site</span>
+          <h3>Larkspur &amp; Pine Realty</h3>
+          <p>A clean, animated site for a Foothills agent.</p>
+          <ul><li>Listings you filter by town, beds and budget</li><li>Three-step home value form</li><li>Town guide and payment calculator</li></ul>
+          <span class="open">Open the agent site</span>
+        </div>
+      </a>
+      <a class="card" href="https://ryleyreed5-ctrl.github.io/realtors/dmo-relor/" target="_blank" rel="noopener">
+        <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Illustration of a home drawn in 3D with its floors lifted apart">
+          <rect width="320" height="180" fill="#eef0ef"/>
+          <g stroke="#59636b" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M160 132 96 108l64-24 64 24z" fill="#fff"/><path d="M96 108v14l64 24v-14zM224 108v14l-64 24v-14z" fill="#dfe3e4"/>
+            <path d="M160 96 96 72l64-24 64 24z" fill="#fff"/><path d="M96 72v12l64 24V96zM224 72v12l-64 24V96z" fill="#dfe3e4"/>
+            <path d="M160 58 104 38l56-20 56 20z" fill="#d8b072"/>
+          </g>
+        </svg>
+        <div class="body">
+          <span class="kind">3D showpiece</span>
+          <h3>DMO Relor</h3>
+          <p>A 3D site that moves as you scroll, for a brand that wants to stand out.</p>
+          <ul><li>A home that lifts apart floor by floor</li><li>3D property picker with price and features</li><li>Service-area map</li></ul>
+          <span class="open">Open the 3D site</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="free-page">
+  <div class="offer">
+    <div>
+      <h2>See one of your own listings like this, free</h2>
+      <p>Pick an active listing. I'll build its page from the listing's real photos and send you the link within 48 hours. You pay only if you want to use it.</p>
+    </div>
+    <div class="contact">
+      <strong>Ryley Reed, Avyo</strong>
+      <span>Call or text <a href="tel:+12098014891">209-801-4891</a></span>
+      <span>Email <a href="mailto:ryley@avyo.net">ryley@avyo.net</a></span>
+    </div>
+  </div>
+</section>
+
+<footer>These are demos. The properties, agents, prices and reviews in them are made up, and their forms don't send anything. A page for a real listing uses only that listing's own photos and details.</footer>
+
+</div>
+</body>
+</html>
